@@ -78,6 +78,8 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 #fpWrap{direction:ltr;overflow:auto;max-height:76vh;background:#fff;border-radius:8px}
 #fpPlan{display:block;width:100%;height:auto;font-weight:700;text-anchor:middle;dominant-baseline:central;touch-action:none}
 #fpPlan.zoomed{width:260%}#fpPlan text{fill:#111;pointer-events:none}#fpPlan g[data-i],#fpPlan circle{cursor:pointer}
+#fpStatus.fp-toast{position:fixed;top:126px;left:50%;transform:translateX(-50%);z-index:15000;width:min(92vw,760px);margin:0;box-shadow:0 12px 36px #20101835;pointer-events:none;animation:fpToastIn .22s ease-out}
+@keyframes fpToastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 #fpSide label{display:block;margin:10px 0}#fpSide label>*{width:100%}
 #fpSide .fp-row{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start}
 #fpSide .fp-row.selected{background:#ead0da}
@@ -1933,14 +1935,14 @@ async function initializeCloudGate(){
 }
 
 // مخططات الفروع: بيانات مشتركة عبر Supabase، تعديل حسب الفرع المسند للمستخدم.
-const FLOOR_PLAN_TABLE='branch_floor_plans',FLOOR_PLAN_BUCKET='branch-floor-plans'; let floorPlanCurrentBranch='BR-006';
+const FLOOR_PLAN_TABLE='branch_floor_plans',FLOOR_PLAN_BUCKET='branch-floor-plans'; let floorPlanCurrentBranch='BR-006',floorPlanStatusTimer=null;
 const FLOOR_PLAN_CATEGORIES=['DERMA (COSMOMEDICAL)','SKIN CARE','VITAMINS (wellness)','COLORING','SHAMPOO + COND + MASK','STYLING','TREATMENT','BODY CARE – SPRAY + ROLL','SHOWER + LOTION','BABY CARE','ORAL CARE','NATURAL PRODUCTS','DEVICES + SHAVING','MAKE UP – استاند','ACCESSORIES','بضاعة استاندات أرضية أو الكاونتر','فترينات عرض خارجية'];
 const FLOOR_PLAN_BASE=[['بنك',740,245,552,440,-2],['Body Spray',228,122,205,66,7],['Body Care',433,122,213,66,8],['Treatment',646,122,220,66,6],['Natural Products',866,122,194,66,11],['Body Spray',135,190,92,73,7],['Body Care',135,263,92,87,8],['Baby Care',135,350,92,90,9],['Baby Care',135,440,92,88,9],['مسكات العناية بالشعر',135,528,92,87,4],["L'Oréal Hair",135,615,92,85,4],['سيرم العناية بالشعر',135,700,92,102,4],['بديل الزيت',135,802,92,103,4],['',135,905,92,35,-1],['Gillette',135,940,141,66,12],['Devices',408,940,157,66,12],['Man Care',565,940,141,66,-1],['Hair Color',706,940,136,66,3],['Garnier Skin Care',842,940,174,66,1],["L'Oreal Skin",1016,940,160,66,1],['Sun Care',1176,940,144,66,1],['',1320,940,60,66,-1],['Vitamins & Supplements',1294,385,84,155,2],['Special Offer',1294,540,84,157,-1],['PARKVILLE',1294,697,84,146,-1],['Derma',1294,843,84,95,0],['Panadol / Sensodyne',436,272,87,153,15],['Molped',417,462,130,60,15],['Yolo',415,562,135,65,15],['Limitless',409,665,148,61,15],['Garnier',410,768,150,64,15],['شوك',1147,320,231,50,-1]].map(([n,x,y,w,h,k])=>({n,x,y,w,h,k,c:'',no:''}));
 let floorPlanState=null,floorPlanDbReady=false,floorPlanSaveTimer=null,floorPlanSelected=null,floorPlanCategory=null,floorPlanView=2,floorPlanEditing=false,floorPlanDrag=null,floorPlanResetArmed=false,archiveFloorPlanRequestId=0;
 const floorPlanFresh=()=>({items:FLOOR_PLAN_BASE.map(o=>({...o})),s:{},background_path:'',background_url:''});
 async function floorPlanSignBackground(plan){if(!plan?.background_path)return {...plan};const {data,error}=await cloudClient.storage.from(FLOOR_PLAN_BUCKET).createSignedUrl(plan.background_path,3600);if(error)throw error;return {...plan,background_url:data.signedUrl}}
 const floorPlanBranchName=()=>state.branches.find(b=>String(b.id)===String(floorPlanCurrentBranch))?.name||floorPlanCurrentBranch;
-function floorPlanStatus(message,bad=false){const el=document.getElementById('fpStatus');if(!el)return;el.textContent=message;el.className=bad?'notice bad':'notice'}
+function floorPlanStatus(message,bad=false){const el=document.getElementById('fpStatus');if(!el)return;clearTimeout(floorPlanStatusTimer);el.textContent=message;el.className=bad?'notice bad':'notice';const emptyPlan=message.startsWith('لا يوجد مخطط محفوظ لهذا الفرع.');el.classList.toggle('fp-toast',emptyPlan);el.classList.remove('hidden');if(emptyPlan)floorPlanStatusTimer=setTimeout(()=>{el.classList.remove('fp-toast');el.classList.add('hidden')},4500)}
 async function loadBranchFloorPlan(branchCode=''){
  floorPlanEventsOnce();
  if(!['admin','employee'].includes(window.cloudRole)||!window.cloudUser||(window.cloudRole==='admin'&&!window.cloudReady)){floorPlanStatus('الرسم الهندسي متاح للمدير والموظف النشط المسند له الفرع.',true);return}

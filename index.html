@@ -74,10 +74,10 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 .history-modal{display:none;position:fixed;inset:0;z-index:8000;background:#180b12aa;place-items:center;padding:16px}.history-dialog{background:#fff;border-radius:14px;width:min(900px,100%);max-height:90vh;overflow:auto;padding:20px}.history-toolbar,.history-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.history-entry{border:1px solid #eadde1;border-radius:10px;padding:14px;margin:12px 0}.history-entry p{white-space:pre-wrap}.history-entry .tablewrap{margin:10px 0}.report-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:18px;align-items:start}.report-floor-plan{border:1px solid #eadde1;border-radius:9px;padding:10px}.report-floor-plan svg{width:100%;height:auto}.floor-plan-empty{padding:14px;background:#fff7e7;border:1px solid #f0dba8;border-radius:8px}@media(max-width:800px){.report-layout{grid-template-columns:1fr}}
 
 #archiveFloorPlanPreview{margin-top:14px}.archive-plan-svg{max-height:65vh;overflow:auto;background:#fff;border-radius:8px}.archive-plan-svg svg{display:block;width:100%;height:auto}.fp-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);gap:12px;align-items:start}
-.fp-mapbox{min-width:0}.fp-mapbox small{display:block;margin-top:8px}
-#fpWrap{direction:ltr;overflow:auto;max-height:76vh;background:#fff;border-radius:8px}
-#fpPlan{display:block;width:100%;height:auto;font-weight:700;text-anchor:middle;dominant-baseline:central;touch-action:none}
-#fpPlan.zoomed{width:260%}#fpPlan text{fill:#111;pointer-events:none}#fpPlan g[data-i],#fpPlan circle{cursor:pointer}
+.fp-mapbox{min-width:0}.fp-mapbox small{display:block;margin-top:8px}#fpStatus{display:none!important}
+#fpWrap{direction:ltr;overflow:auto;max-height:calc(100vh - 300px);background:#fff;border-radius:8px}
+#fpPlan{display:block;width:100%;height:auto;max-height:calc(100vh - 300px);object-fit:contain;font-weight:700;text-anchor:middle;dominant-baseline:central;touch-action:none}
+#fpPlan.zoomed{width:260%;max-height:none}#fpPlan text{fill:#111;pointer-events:none}#fpPlan g[data-i],#fpPlan circle{cursor:pointer}
 #fpStatus.fp-toast{position:fixed;top:126px;left:50%;transform:translateX(-50%);z-index:15000;width:min(92vw,760px);margin:0;box-shadow:0 12px 36px #20101835;pointer-events:none;animation:fpToastIn .22s ease-out}
 @keyframes fpToastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 #fpSide label{display:block;margin:10px 0}#fpSide label>*{width:100%}
@@ -258,7 +258,7 @@ window.addEventListener('load',()=>{
  </div>
  <div class="panel"><div class="field"><label for="fpBranch">الفرع</label><select id="fpBranch"></select></div></div><div id="fpStatus" class="notice">جارٍ تحميل المخطط...</div>
  <div class="fp-grid">
-  <section class="panel fp-mapbox"><div id="fpWrap"><svg id="fpPlan" viewBox="30 85 1390 980" role="img" aria-label="مخطط فرع الزعفران"></svg></div><small>التقييمات من 0 إلى 10 — أخضر: 8–10، أصفر: 5–7، أحمر: 0–4</small></section>
+  <section class="panel fp-mapbox"><div id="fpWrap"><svg id="fpPlan" viewBox="0 55 1450 1023" role="img" aria-label="مخطط فرع الزعفران"></svg></div><small>التقييمات من 0 إلى 10 — أخضر: 8–10، أصفر: 5–7، أحمر: 0–4</small></section>
   <section class="panel" id="fpSide"></section>
  </div>
 </section>
@@ -1123,10 +1123,10 @@ for(const p of (r.photos||[])){
 .history-modal{display:none;position:fixed;inset:0;z-index:8000;background:#180b12aa;place-items:center;padding:16px}.history-dialog{background:#fff;border-radius:14px;width:min(900px,100%);max-height:90vh;overflow:auto;padding:20px}.history-toolbar,.history-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.history-entry{border:1px solid #eadde1;border-radius:10px;padding:14px;margin:12px 0}.history-entry p{white-space:pre-wrap}.history-entry .tablewrap{margin:10px 0}.report-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:18px;align-items:start}.report-floor-plan{border:1px solid #eadde1;border-radius:9px;padding:10px}.report-floor-plan svg{width:100%;height:auto}.floor-plan-empty{padding:14px;background:#fff7e7;border:1px solid #f0dba8;border-radius:8px}@media(max-width:800px){.report-layout{grid-template-columns:1fr}}
 
 #archiveFloorPlanPreview{margin-top:14px}.archive-plan-svg{max-height:65vh;overflow:auto;background:#fff;border-radius:8px}.archive-plan-svg svg{display:block;width:100%;height:auto}.fp-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);gap:12px;align-items:start}
-.fp-mapbox{min-width:0}.fp-mapbox small{display:block;margin-top:8px}
-#fpWrap{direction:ltr;overflow:auto;max-height:76vh;background:#fff;border-radius:8px}
-#fpPlan{display:block;width:100%;height:auto;font-weight:700;text-anchor:middle;dominant-baseline:central;touch-action:none}
-#fpPlan.zoomed{width:260%}#fpPlan text{fill:#111;pointer-events:none}#fpPlan g[data-i],#fpPlan circle{cursor:pointer}
+.fp-mapbox{min-width:0}.fp-mapbox small{display:block;margin-top:8px}#fpStatus{display:none!important}
+#fpWrap{direction:ltr;overflow:auto;max-height:calc(100vh - 300px);background:#fff;border-radius:8px}
+#fpPlan{display:block;width:100%;height:auto;max-height:calc(100vh - 300px);object-fit:contain;font-weight:700;text-anchor:middle;dominant-baseline:central;touch-action:none}
+#fpPlan.zoomed{width:260%;max-height:none}#fpPlan text{fill:#111;pointer-events:none}#fpPlan g[data-i],#fpPlan circle{cursor:pointer}
 #fpSide label{display:block;margin:10px 0}#fpSide label>*{width:100%}
 #fpSide .fp-row{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start}
 #fpSide .fp-row.selected{background:#ead0da}
@@ -1973,8 +1973,8 @@ const floorPlanBank=o=>`<svg x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}
 function floorPlanSvgMarkup(data,selected=null,category=null,editing=false){
  if(!data||!Array.isArray(data.items))return '';
  const score=k=>Number(data.s?.[k]??(10-((k*7)%9)));let h='<defs><pattern id="fpHatch" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><rect width="34" height="34" fill="#fff"/><path d="M0 1H34" stroke="#111" stroke-width="3"/></pattern></defs><path d="M290 1018H125V115H1130M1133 97V380H1392V1018H398M1143 97V370M1064 120V192" fill="none" stroke="#111" stroke-width="7"/><path d="M133 122H228V188H133ZM133 122L228 188" fill="none" stroke="#111" stroke-width="2"/>'+`<path d="${[105,130,156,181,207,233,260,286].map(y=>'M1175 '+y+'H1368').join('')}" stroke="#111" stroke-width="3"/>`+'<path d="M385 1018V933M112 573C90 575 96 600 96 640V715Q96 738 84 740Q96 742 96 765V865C96 900 90 903 112 903" fill="none" stroke="#111" stroke-width="3"/><path d="M385 933A90 85 0 0 0 295 1018" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="9 7"/><text x="341" y="1045" font-size="30">باب</text><text transform="translate(62 740) rotate(-90)" font-size="34">Shampoo</text>';
- if(data.background_url)h='<image href="'+esc(data.background_url)+'" x="30" y="85" width="1390" height="980" preserveAspectRatio="none"/>';data.items.forEach((o,i)=>{const on=i===selected||(category!==null&&o.k===category);h+=`<g data-i="${i}" aria-label="${esc(o.n||'رف بدون اسم')}">`+(o.k===-2?floorPlanBank(o)+(on?`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="#0b5bd3" stroke-width="4" pointer-events="none"/>`:''):`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.k>=0?floorPlanTone(score(o.k))[0]:'#f4f4f5'}" stroke="${on?'#0b5bd3':'#111'}" fill-opacity="${data.background_path?0.22:1}" stroke-width="${on?8:2.5}"/>`+floorPlanLabel(o))+'</g>'});
- const o=data.items[selected];if(editing&&o)h+=`<circle data-h="1" cx="${o.x+o.w}" cy="${o.y+o.h}" r="24" fill="#0b5bd3" stroke="#fff" stroke-width="5"/>`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 85 1390 980" role="img" aria-label="الرسم الهندسي">${h}</svg>`
+ if(data.background_url)h='<image href="'+esc(data.background_url)+'" x="30" y="85" width="1390" height="980" preserveAspectRatio="xMidYMid meet"/>';data.items.forEach((o,i)=>{const on=i===selected||(category!==null&&o.k===category);h+=`<g data-i="${i}" aria-label="${esc(o.n||'رف بدون اسم')}">`+(o.k===-2?floorPlanBank(o)+(on?`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="#0b5bd3" stroke-width="4" pointer-events="none"/>`:''):`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.k>=0?floorPlanTone(score(o.k))[0]:'#f4f4f5'}" stroke="${on?'#0b5bd3':'#111'}" fill-opacity="${data.background_path?0.22:1}" stroke-width="${on?8:2.5}"/>`+floorPlanLabel(o))+'</g>'});
+ const o=data.items[selected];if(editing&&o)h+=`<circle data-h="1" cx="${o.x+o.w}" cy="${o.y+o.h}" r="24" fill="#0b5bd3" stroke="#fff" stroke-width="5"/>`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 55 1450 1023" role="img" aria-label="الرسم الهندسي">${h}</svg>`
 }
 function floorPlanDraw(){const plan=document.getElementById('fpPlan');if(!plan||!floorPlanState)return;plan.innerHTML=floorPlanSvgMarkup(floorPlanState,floorPlanSelected,floorPlanCategory,floorPlanEditing)}
 function floorPlanPanel(){const side=document.getElementById('fpSide');if(!side||!floorPlanState)return;const o=floorPlanState.items[floorPlanSelected];if(floorPlanView===1){const avg=Math.round(FLOOR_PLAN_CATEGORIES.reduce((a,_,i)=>a+floorPlanScore(i),0)/FLOOR_PLAN_CATEGORIES.length*10);side.innerHTML=`<h2>تقرير الفرع: ${avg} من 100</h2>`+FLOOR_PLAN_CATEGORIES.map((n,i)=>`<button type="button" class="fp-row${floorPlanCategory===i?' selected':''}" data-k="${i}"><span>${n}${floorPlanState.items.some(s=>s.k===i)?'':' <small>(مش على الرسم)</small>'}</span><b style="color:${floorPlanTone(floorPlanScore(i))[1]}">${floorPlanScore(i)}</b></button>`).join('')}
